@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#69c8f5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>לומדים שעון</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <button class="icon-btn" id="settingsBtn" aria-label="הגדרות">⚙️</button>
+    <div>
+      <h1>לומדים שעון</h1>
+      <p>שעון רגיל ודיגיטלי • ישראל</p>
+    </div>
+    <div class="sun" aria-hidden="true">☀️</div>
+  </header>
+
+  <main>
+    <section id="home" class="screen active">
+      <div class="hero">
+        <div class="hero-clock"><span id="heroDigital">00:00</span></div>
+        <h2>בואו נלמד לשחק עם הזמן!</h2>
+        <p>לומדים, מתרגלים, משחקים ומרוויחים כוכבים ⭐</p>
+      </div>
+
+      <div class="cards">
+        <button class="mode-card orange selected" data-mode="12">
+          <div class="mini-clock" data-demo="10:10"></div>
+          <strong>שעון רגיל</strong><small>12 שעות</small>
+        </button>
+        <button class="mode-card green" data-mode="digital">
+          <div class="digital-demo">15:30</div>
+          <strong>שעון דיגיטלי</strong><small>24 שעות</small>
+        </button>
+        <button class="mode-card blue" data-mode="24">
+          <div class="mini-clock twentyfour" data-demo="18:45"></div>
+          <strong>שעון רגיל</strong><small>24 שעות</small>
+        </button>
+        <button class="mode-card purple" data-mode="israel">
+          <div class="flag">🇮🇱</div>
+          <strong>הזמן בישראל</strong><small>מה השעה עכשיו?</small>
+        </button>
+      </div>
+
+      <div class="home-actions">
+        <button class="chip learn" id="learnBtn">🎓 לימוד</button>
+        <button class="chip practice" id="practiceBtn">✏️ תרגול</button>
+        <button class="chip games" id="gamesBtn">🎮 משחקים</button>
+        <button class="chip progress" id="progressBtn">⭐ התקדמות</button>
+      </div>
+    </section>
+
+    <section id="learn" class="screen">
+      <div class="topbar"><button class="back" data-home>חזרה</button><h2>לימוד השעון</h2></div>
+      <div class="practice-panel learn-panel">
+        <div class="mascot" id="learnMascot">🦁</div>
+        <p class="question" id="learnPhrase">שתיים בדיוק</p>
+        <div id="learnClock"></div>
+        <div class="digital-large" id="learnDigital">02:00</div>
+        <p class="hint">גררו את המחוגים או השתמשו בכפתורים</p>
+        <div class="learn-controls">
+          <button class="secondary" id="learnMinusH">− שעה</button>
+          <button class="secondary" id="learnPlusH">+ שעה</button>
+          <button class="secondary" id="learnMinusM">− 5 דק׳</button>
+          <button class="secondary" id="learnPlusM">+ 5 דק׳</button>
+        </div>
+        <div class="learn-controls">
+          <button class="primary" id="learnSpeak">🔊 הקריאו לי</button>
+          <button class="next" id="learnRandom">🎲 שעה אקראית</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="practice" class="screen">
+      <div class="topbar"><button class="back" data-home>חזרה</button><h2 id="practiceTitle">תרגול</h2></div>
+      <div class="progress-row">
+        <span id="score">⭐ 0</span>
+        <div class="mini-bar"><i id="roundBar"></i></div>
+        <span id="timer" class="hidden">60</span>
+        <span id="questionNo">1 / 10</span>
+      </div>
+      <div class="practice-panel">
+        <div class="mascot" id="mascot">🦁</div>
+        <div class="question" id="question">מה השעה בשעון?</div>
+        <p class="feedback" id="feedback"></p>
+        <div id="clockArea"></div>
+        <div id="setTools" class="set-tools hidden">
+          <label>שעה <input type="range" id="hourSlider" min="0" max="23" value="3"></label>
+          <label>דקות <input type="range" id="minuteSlider" min="0" max="55" step="5" value="0"></label>
+          <button class="primary" id="checkSetBtn">בודקים ✓</button>
+        </div>
+        <div id="answers" class="answers"></div>
+        <button class="next hidden" id="nextBtn">הבא ➜</button>
+      </div>
+    </section>
+
+    <section id="games" class="screen">
+      <div class="topbar"><button class="back" data-home>חזרה</button><h2>משחקים</h2></div>
+      <div class="game-grid">
+        <button class="game-card" data-game="quiz">
+          <span>❓</span><strong>חידון השעון</strong><small>מה השעה בשעון?</small>
+        </button>
+        <button class="game-card" data-game="set">
+          <span>🖐️</span><strong>קבעו את השעה</strong><small>סובבו מחוגים לזמן שמופיע</small>
+        </button>
+        <button class="game-card" data-game="race">
+          <span>⏱️</span><strong>מירוץ דקה</strong><small>כמה תשובות ב־60 שניות?</small>
+        </button>
+        <button class="game-card" data-game="memory">
+          <span>🧠</span><strong>זיכרון זמן</strong><small>התאימו שעון רגיל לדיגיטלי</small>
+        </button>
+        <button class="game-card" data-game="now">
+          <span>🇮🇱</span><strong>השעה עכשיו</strong><small>מה השעה בישראל?</small>
+        </button>
+      </div>
+    </section>
+
+    <section id="memory" class="screen">
+      <div class="topbar"><button class="back" data-nav="games">חזרה</button><h2>זיכרון זמן</h2></div>
+      <div class="progress-row"><span id="memoryScore">⭐ 0</span><span id="memoryMoves">מהלכים: 0</span></div>
+      <div id="memoryBoard" class="memory-board"></div>
+    </section>
+
+    <section id="progress" class="screen">
+      <div class="topbar"><button class="back" data-home>חזרה</button><h2>ההתקדמות שלי</h2></div>
+      <div class="progress-card">
+        <div class="big-star">⭐</div>
+        <div><b id="totalStars">0</b><span> כוכבים</span></div>
+        <p id="streakLine">רצף נוכחי: 0 • השיא: 0</p>
+        <div class="bar"><i id="progressBar"></i></div>
+        <p>כל תשובה נכונה מקרבת אותך לכוכב הבא!</p>
+      </div>
+      <div class="badges" id="badgeList"></div>
+    </section>
+
+    <section id="israel" class="screen">
+      <div class="topbar"><button class="back" data-home>חזרה</button><h2>הזמן בישראל</h2></div>
+      <div class="israel-card">
+        <div class="flag">🇮🇱</div>
+        <h2>השעה בישראל עכשיו</h2>
+        <div id="israelClock"></div>
+        <div class="live-time" id="liveTime">00:00:00</div>
+        <p id="livePhrase"></p>
+        <p id="liveDate"></p>
+        <div class="info">השעה מתעדכנת לפי אזור הזמן של ישראל, כולל שעון קיץ.</div>
+        <button class="primary" id="nowQuizBtn">🎮 מה השעה עכשיו?</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="resultModal" class="modal hidden" role="dialog" aria-labelledby="resultTitle">
+    <div class="modal-card">
+      <div class="mascot" id="resultMascot">🎉</div>
+      <h2 id="resultTitle">כל הכבוד!</h2>
+      <p id="resultText"></p>
+      <div class="learn-controls">
+        <button class="primary" id="playAgainBtn">עוד סיבוב</button>
+        <button class="secondary" id="resultHomeBtn">חזרה הביתה</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-labelledby="settingsTitle">
+    <div class="modal-card">
+      <h2 id="settingsTitle">הגדרות</h2>
+      <label class="toggle"><input type="checkbox" id="soundToggle" checked> צלילים</label>
+      <label class="toggle"><input type="checkbox" id="speechToggle" checked> קריאה בעברית</label>
+      <label class="toggle">רמת קושי
+        <select id="diffSelect">
+          <option value="easy">קל — שעות שלמות</option>
+          <option value="medium" selected>בינוני — רבעים</option>
+          <option value="hard">קשה — כל 5 דקות</option>
+        </select>
+      </label>
+      <p class="hint">האפליקציה שומרת כוכבים במכשיר בלבד. אין פרסומות.</p>
+      <button class="next" id="closeSettings">סגירה</button>
+    </div>
+  </div>
+
+  <nav>
+    <button class="nav-active" data-nav="home">🏠<span>בית</span></button>
+    <button data-nav="learn">🎓<span>לימוד</span></button>
+    <button data-nav="games">🎮<span>משחקים</span></button>
+    <button data-nav="progress">⭐<span>התקדמות</span></button>
+  </nav>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
