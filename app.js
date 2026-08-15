@@ -9,8 +9,10 @@ const MIN_WORDS = {
   5: "חמש", 10: "עשר", 15: "רבע", 20: "עשרים", 25: "עשרים וחמש",
   30: "חצי", 35: "עשרים וחמש", 40: "עשרים", 45: "רבע", 50: "עשר", 55: "חמש"
 };
-const PRAISE = ["כל הכבוד!", "מצוין!", "יופי של תשובה!", "אלופים!", "נכון מאוד!"];
-const COMFORT = ["כמעט!", "ננסה שוב בסיבוב הבא", "התשובה הנכונה מסומנת בירוק"];
+const ENG_HOURS = ["twelve", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven"];
+const ENG_MINS = { 5: "five", 10: "ten", 15: "quarter", 20: "twenty", 25: "twenty five", 30: "half", 35: "twenty five", 40: "twenty", 45: "quarter", 50: "ten", 55: "five" };
+const PRAISE = ["Great!", "Excellent!", "Perfect!", "Amazing!", "Correct!"];
+const COMFORT = ["Good try!", "Let's try again", "The right answer is shown in green"];
 const MASCOTS = { "12": "🦁", digital: "🐢", "24": "🐘", israel: "🦉" };
 const BADGES = [
   { id: "first", icon: "⭐", title: "כוכב ראשון", need: 1 },
@@ -114,11 +116,22 @@ function randomTime(forceNow = false) {
   return { h, m };
 }
 
+function phraseEnglish(h, m) {
+  const hw = ENG_HOURS[h % 12];
+  if (m === 0) return `${hw} o'clock`;
+  if (m === 15) return `quarter past ${hw}`;
+  if (m === 30) return `half past ${hw}`;
+  if (m === 45) return `quarter to ${ENG_HOURS[(h + 1) % 12]}`;
+  if (m < 30) return `${ENG_MINS[m] || m} past ${hw}`;
+  const to = 60 - m;
+  return `${ENG_MINS[to] || to} to ${ENG_HOURS[(h + 1) % 12]}`;
+}
+
 function speak(text) {
   if (!state.speech || !window.speechSynthesis) return;
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = "he-IL";
+  u.lang = "en-US";
   u.rate = 0.92;
   window.speechSynthesis.speak(u);
 }
@@ -312,7 +325,7 @@ function generate() {
 
   if (state.game === "set") {
     $("#question").textContent = askText();
-    speak($("#question").textContent);
+    speak(state.game === "set" ? `Set the clock to ${phraseEnglish(state.targetH, state.targetM)}` : $("#question").textContent);
     state.hour = 12;
     state.minute = 0;
     area.append(makeClock(state.hour, state.minute, { twenty: state.mode === "24", interactive: true }));
@@ -354,10 +367,10 @@ function finishRound() {
   const score = state.correct;
   const total = state.game === "race" ? Math.max(state.q, 1) : state.total;
   $("#resultMascot").textContent = score >= total * 0.7 || (state.game === "race" && score >= 6) ? "🎉" : "💪";
-  $("#resultTitle").textContent = score === 0 ? "בואו ננסה שוב" : "כל הכבוד!";
+  $("#resultTitle").textContent = score === 0 ? "Let's try again" : "Great job!";
   $("#resultText").textContent = state.game === "race"
-    ? `עניתם נכון על ${score} שאלות בדקה. יש לכם ${state.stars} כוכבים!`
-    : `עניתם נכון על ${score} מתוך ${total}. יש לכם ${state.stars} כוכבים!`;
+    ? `You got ${score} correct in one minute. You have ${state.stars} stars!`
+    : `You got ${score} out of ${total} correct. You have ${state.stars} stars!`;
   $("#resultModal").classList.remove("hidden");
   speak($("#resultTitle").textContent);
 }
@@ -401,7 +414,7 @@ function pick(btn, goodKey) {
   } else {
     breakStreak();
     beep(false);
-    speak("לא הפעם");
+    speak("Not this time");
   }
   markPlayed();
   if (state.game === "race") {
@@ -575,8 +588,8 @@ $("#learnMinusH").onclick = () => bump(-1, 0);
 $("#learnPlusH").onclick = () => bump(1, 0);
 $("#learnMinusM").onclick = () => bump(0, -5);
 $("#learnPlusM").onclick = () => bump(0, 5);
-$("#learnRandom").onclick = () => { const t = randomTime(); state.hour = t.h; state.minute = t.m; syncLearn(); speak(phraseHe(t.h, t.m)); };
-$("#learnSpeak").onclick = () => speak(`${phraseHe(state.hour, state.minute)}. ${digital(state.hour, state.minute)}`);
+$("#learnRandom").onclick = () => { const t = randomTime(); state.hour = t.h; state.minute = t.m; syncLearn(); speak(phraseEnglish(t.h, t.m)); };
+$("#learnSpeak").onclick = () => speak(`${phraseEnglish(state.hour, state.minute)}. ${digital(state.hour, state.minute)}`);
 $("#playAgainBtn").onclick = () => {
   $("#resultModal").classList.add("hidden");
   if (state.lastGame === "memory") startMemory();
